@@ -10,26 +10,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<script>document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"){var s=i.getAttribute("src")||"";if(s.indexOf("assets/")===0&&!i.dataset.f){i.dataset.f="1";i.src=s.slice(7);}}},true);</script>
+<script>
+document.addEventListener("error", function (e) {
+  var img = e.target;
+  if (img && img.tagName === "IMG" && !img.dataset.fb) {
+    img.dataset.fb = "1";
+    img.src = "assets/prada-luna-rosa.jpg";
+  }
+}, true);
+</script>
 <style>
 :root{--ink:#0A0D0B;--panel:#141A16;--gold:#C9A24B;--gold2:#EAD48F;--ivory:#F4ECDC;--muted:#A9A290;--line:rgba(201,162,75,.28);--banner-max:760px;--shop-max:520px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--ink);color:var(--ivory);font:400 17px/1.65 "Hanken Grotesk",system-ui,sans-serif}
+body{margin:0;background:var(--ink);color:var(--ivory);font:400 17px/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.brand{font-family:Cinzel,Georgia,serif;font-weight:500;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+img{max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .bar{background:#17201B;color:var(--gold2);text-align:center;font-size:.9rem;padding:7px 12px;border-bottom:1px solid var(--line)}
 header{position:sticky;top:0;z-index:20;background:rgba(10,13,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
 .brand{font-size:1.2rem;letter-spacing:.14em;color:var(--gold2);text-decoration:none}
+.brand small{display:block;font-family:"Hanken Grotesk",sans-serif;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:-3px}
 nav{display:flex;gap:26px;align-items:center}
 nav a{color:var(--ivory);text-decoration:none;opacity:.85;font-size:.97rem}
 nav a:hover{opacity:1;color:var(--gold2)}
 .btn{display:inline-block;background:linear-gradient(135deg,#E3C46E,#B8892F);color:#1a1405;border:0;padding:13px 28px;border-radius:2px;font-weight:700;text-decoration:none}
 .btn:hover{filter:brightness(1.1)}
-.btn.sm{padding:9px 18px;font-size:.93rem}
+.btn.sm{padding:8px 12px;font-size:.84rem}
 .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
 .hero{background:radial-gradient(ellipse 60% 55% at 72% 50%,rgba(201,162,75,.2),transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center;min-height:calc(88vh - 100px);padding-top:30px;padding-bottom:30px}
@@ -39,29 +49,34 @@ h1{font-size:clamp(2.3rem,4.8vw,4rem);line-height:1.12;background:linear-gradien
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
 #stage{position:relative;height:min(70vh,580px)}
 #gl{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-#fallback{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px}
+#fallback{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:6px}
 .hint{position:absolute;bottom:2px;left:0;right:0;text-align:center;color:var(--muted);font-size:.88rem;pointer-events:none}
 .trust{border-block:1px solid var(--line);background:var(--panel)}
 .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:22px}
 .trust b{display:block;color:var(--gold2);font-weight:700}
 .trust span{color:var(--muted);font-size:.93rem}
 section.sec{padding:84px 0}
+section.welcome{padding:68px 0 8px}
+.banner{margin:0 auto;max-width:var(--banner-max);border:1px solid var(--gold);border-radius:10px;overflow:hidden;box-shadow:0 0 0 6px rgba(201,162,75,.08),0 24px 60px rgba(0,0,0,.55)}
+.banner img{width:100%;height:auto;display:block}
+.wtext{text-align:center;max-width:640px;margin:36px auto 0}
+.wtext p{color:var(--muted);margin:0 0 22px}
 .head{max-width:620px;margin-bottom:40px}
 h2{font-size:clamp(1.7rem,3.2vw,2.4rem);color:var(--gold2);margin-bottom:10px}
 .head p{margin:0;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.card img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#0f1411;display:block}
-.card .body{padding:18px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-size:1.15rem}
-.card .meta{color:var(--muted);font-size:.93rem}
-.card .price{font-weight:700;color:var(--gold2);margin:6px 0 12px}
+.card img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#0f1411;display:block;cursor:zoom-in}
+.card .body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:1rem;line-height:1.25}
+.card .meta{color:var(--muted);font-size:.82rem}
+.card .price{font-weight:700;color:var(--gold2);font-size:.92rem;margin:4px 0 10px}
 .card .btn{margin-top:auto;text-align:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.photo{width:100%;max-height:560px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.photo{width:calc(var(--shop-max)*.5625);max-width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:4px;border:1px solid var(--line);justify-self:center}
 .stat{display:flex;align-items:baseline;gap:14px;margin:24px 0 8px}
 .stat b{font-family:Cinzel,serif;font-size:3.4rem;color:var(--gold2);line-height:1}
 .stat span{color:var(--muted)}
@@ -77,374 +92,17 @@ h2{font-size:clamp(1.7rem,3.2vw,2.4rem);color:var(--gold2);margin-bottom:10px}
 .steps b{display:block;margin-bottom:2px}
 .steps span{color:var(--muted)}
 .note{margin-top:32px;padding:18px 22px;border-left:3px solid var(--gold);background:rgba(201,162,75,.08)}
+.dnote{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;max-width:78ch}
+.dnote p{margin:0 0 6px}
+.dnote .fine{font-size:.8rem;opacity:.8}
 .contact{text-align:center}
 .contact .head{margin-inline:auto}
 .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .loc{color:var(--gold2);margin-bottom:22px}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.9rem;text-align:center}
+footer{border-top:1px solid var(--line);padding:32px 0 88px;color:var(--muted);font-size:.9rem;text-align:center}
 footer p{margin:6px auto;max-width:70ch}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--gold2);color:#1a1405;padding:12px 22px;border-radius:3px;font-weight:700;transition:transform .3s;z-index:50;max-width:90%}
-#toast.on{transform:translateX(-50%)}
-@media(max-width:860px){
-.hero .wrap,.two{grid-template-columns:1fr;gap:28px}
-.cols,.steps{grid-template-columns:1fr}
-.trust .wrap{grid-template-columns:1fr 1fr}
-nav a{display:none}
-#stage{height:430px}
-section.sec{padding:60px 0}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
-
-.wa-fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:10px;background:#25D366;color:#06301a;border:0;border-radius:999px;padding:8px 18px 8px 10px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.wa-fab svg{width:34px;height:34px}
-.wa-fab:hover{filter:brightness(1.06)}
-.pay{position:fixed;left:16px;bottom:16px;z-index:30}
-.pay-tab{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--gold);color:var(--gold2);padding:11px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.pay-tab svg{width:20px;height:20px;stroke:var(--gold2);fill:none;stroke-width:1.8}
-.pay-panel{position:absolute;left:0;bottom:56px;width:min(310px,calc(100vw - 32px));max-height:calc(100vh - 130px);overflow:auto;background:var(--panel);border:1px solid var(--gold);border-radius:6px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.65)}
-.pay-panel[hidden],.lb[hidden]{display:none}
-.pay-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--gold2);font-family:Cinzel,serif}
-.pay-head button{background:none;border:0;font-size:1.6rem;line-height:1;padding:0 4px}
-.qr{display:block;width:150px;margin:0 auto 6px;padding:0;border:0;background:none;border-radius:6px;overflow:hidden}
-.qr img{width:100%;height:auto;display:block}
-.tap{text-align:center;color:var(--muted);font-size:.8rem;margin:0 0 14px}
-.pay ul{list-style:none;padding:0;margin:0;font-size:.9rem;color:var(--muted)}
-.pay li{margin-bottom:10px}
-.pay li b{display:block;color:var(--ivory)}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:60;padding:20px;cursor:zoom-out}
-.lb img{max-height:92vh;max-width:92vw;border-radius:8px}
-footer{padding-bottom:88px}
-@media(max-width:560px){.wa-fab span{display:none}.wa-fab{padding:8px}}
-.dnote{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;max-width:78ch}
-.dnote p{margin:0 0 6px}
-.dnote .fine{font-size:.8rem;opacity:.8}
-.brand small{display:block;font-family:"Hanken Grotesk",sans-serif;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:-3px}
-section.welcome{padding:68px 0 8px}
-.banner{margin:0;border:1px solid var(--gold);border-radius:10px;overflow:hidden;box-shadow:0 0 0 6px rgba(201,162,75,.08),0 24px 60px rgba(0,0,0,.55)}
-.banner img{width:100%;height:auto;display:block}
-.wtext{text-align:center;max-width:640px;margin:36px auto 0}
-.wtext p{color:var(--muted);margin:0 0 22px}
-.banner{max-width:var(--banner-max);margin-inline:auto}
-.photo{width:calc(var(--shop-max)*.5625);max-width:100%;height:auto;max-height:none;aspect-ratio:9/16;justify-self:center}
-@media(max-width:560px){
-.grid{grid-template-columns:1fr 1fr;gap:12px}
-.card .body{padding:12px}
-.card h3{font-size:1rem}
-.card .meta{font-size:.82rem}
-.card .price{font-size:.92rem;margin:4px 0 10px}
-.card .btn.sm{padding:8px 10px;font-size:.85rem}
-}
-img{max-width:100%}
-#fallback{object-fit:contain}
-.card .body{padding:12px}
-.card h3{font-size:1rem}
-.card .meta{font-size:.82rem}
-.card .price{font-size:.92rem;margin:4px 0 10px}
-.card .btn.sm{padding:8px 10px;font-size:.85rem}
-.card .body{padding:8px}
-.card h3{font-size:.88rem;line-height:1.25}
-.card .meta{font-size:.72rem}
-.card .price{font-size:.82rem;margin:3px 0 8px}
-.card .btn.sm{padding:6px 8px;font-size:.78rem}
-.card img{cursor:zoom-in}
-
-.soc{display:flex;gap:10px;flex-wrap:wrap}
-.soc a{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--ivory);text-decoration:none;transition:background .2s,border-color .2s,color .2s}
-.soc a:hover,.soc a:focus-visible{background:var(--c);border-color:var(--c);color:#fff}
-.soc svg{width:20px;height:20px;fill:currentColor}
-.soc.labels{justify-content:center}
-.soc.labels a{width:auto;height:auto;padding:10px 20px 10px 15px;border-radius:999px;grid-auto-flow:column;gap:10px;font-weight:700;font-size:.95rem}
-.follow{display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--muted);font-size:.9rem}
 footer .soc{justify-content:center;margin-bottom:16px}
-body{overflow-x:clip}
-@media(max-width:600px){
-body{font-size:16px}
-.wrap{padding:0 16px}
-.bar{font-size:.78rem;padding:6px 10px;line-height:1.4}
-header .wrap{height:60px}
-.brand{font-size:1rem;letter-spacing:.1em}
-.brand small{font-size:.54rem}
-.btn.sm{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-nav .btn.sm{padding:0 14px;font-size:.85rem}
-.hero .wrap{min-height:0;padding-top:22px;padding-bottom:8px;gap:6px}
-h1{font-size:2rem}
-.sub{font-size:1.05rem;margin:12px 0 6px}
-.lede{margin-bottom:20px}
-.ctas{gap:10px}
-.ctas .btn{flex:1;text-align:center;padding:13px 10px}
-#stage{height:330px}
-.follow{margin-top:18px;justify-content:space-between}
-.trust .wrap{gap:14px;padding-block:18px}
-.trust b{font-size:.95rem}
-.trust span{font-size:.8rem}
-section.sec{padding:46px 0}
-section.welcome{padding:36px 0 4px}
-.head{margin-bottom:24px}
-.wtext{margin-top:26px}
-.col{padding:20px}
-.soc a{width:44px;height:44px}
-.soc.labels{gap:10px}
-.soc.labels a{width:calc(50% - 5px);justify-content:center;padding:12px 10px;font-size:.9rem}
-.pay-tab{padding:12px 14px;font-size:.9rem}
-}
-</style>
-</head>
-<body>
-<div class="bar">G Shop presents Our Impression · Delivery all over Pakistan · Based in Karachi</div>
-<header><div class="wrap">
-  <a class="brand" href="#top">OUR IMPRESSION<small>by G Shop</small></a>
-  <nav>
-    <a href="#collection">Collection</a><a href="#about">Our fragrances</a><a href="#delivery">Delivery</a><a href="#returns">Returns</a><a href="#contact">Contact</a>
-    <button class="btn sm" data-msg="Hello Our Impression, I have a question.">Message us</button>
-  </nav>
-</div></header>
-
-<main id="top">
-<div class="hero"><div class="wrap">
-  <div>
-    <h1>Sophistication in every spray.</h1>
-    <p class="sub">Premium fragrance, delivered to your door</p>
-    <p class="lede">Long lasting fragrances for men, made in Karachi. Pick your scent, message us, and we will take care of the rest.</p>
-    <div class="ctas"><a class="btn" href="#collection">View collection</a><button class="btn ghost" data-msg="Hello Our Impression, I would like to know more about your fragrances.">Chat on WhatsApp</button></div>
-    <div class="follow"><span>Follow us</span><div class="soc" data-soc></div></div>
-  </div>
-  <div id="stage">
-    <canvas id="gl" aria-label="3D perfume bottle, drag to rotate"></canvas>
-    <img id="fallback" src="assets/prada-luna-rosa.jpg" alt="Prada Luna Rosa Pour Homme by Our Impression">
-    <div class="hint">Drag to rotate the bottle</div>
-  </div>
-</div></div>
-
-<div class="trust"><div class="wrap">
-  <div><b>All-Pakistan delivery</b><span>Order from any city</span></div>
-  <div><b>Up to 30% oil</b><span>Long lasting fragrance</span></div>
-  <div><b>Easy returns</b><span>Refund on return</span></div>
-  <div><b>Karachi based</b><span>Reach us on social pages</span></div>
-</div></div>
-
-<section class="sec welcome" id="welcome"><div class="wrap">
-  <figure class="banner"><img src="assets/gshop-banner.jpg" alt="G Shop, Premier Store. Your ultimate shopping destination." width="1222" height="563"></figure>
-  <div class="wtext">
-    <h2>Welcome to Our Impression</h2>
-    <p>G Shop welcomes you to Our Impression. Here you will find a wide variety of perfumes for men, each with its own character and a long lasting fragrance. Take a look at our collection below.</p>
-    <a class="btn" href="#collection">Browse perfumes</a>
-  </div>
-</div></section>
-
-<section class="sec" id="collection"><div class="wrap">
-  <div class="head"><h2>The collection</h2><p>Pour Homme fragrances in our Xclusive range. Tap order and your message is ready to send.</p></div>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<section class="sec alt" id="about"><div class="wrap two">
-  <img class="photo" src="assets/shop.jpg" alt="Our Impression perfume bottles on the shelf" loading="lazy">
-  <div>
-    <h2>About our fragrances</h2>
-    <p style="color:var(--muted)">Every perfume is different, and so is its oil concentration. We never go above 30%, so you get a rich scent that lasts without being overpowering. Ask us about any fragrance and we will tell you more.</p>
-    <div class="stat"><b>30%</b><span>maximum oil concentration we use</span></div>
-  </div>
-</div></section>
-
-<section class="sec" id="delivery"><div class="wrap">
-  <div class="head"><h2>Delivery</h2><p>We deliver all over Pakistan. Here is how it works.</p></div>
-  <div class="cols">
-    <div class="col"><h3>All over Pakistan</h3><p>Order online from any city and we deliver to your doorstep anywhere in Pakistan.</p></div>
-    <div class="col"><h3>Within the city</h3><p>Fast, reliable doorstep delivery inside Karachi via trusted on-demand rider services. Message us your area and we will confirm the details.</p></div>
-    <div class="col"><h3>Outside the city</h3><p>Sent safely via leading nationwide courier services to any city in Pakistan. <span class="hl">Rs. 500 courier charges are paid in advance</span>, and the remaining amount is paid in cash on delivery.</p></div>
-  </div>
-  <div class="dnote">
-    <p><b>Note:</b> All orders are dispatched through reliable third-party courier and rider services to ensure safe handling and timely delivery.</p>
-    <p class="fine">Third-party courier and rider names mentioned are used solely to describe our shipping methods. We are not officially affiliated with or endorsed by these companies.</p>
-  </div>
-</div></section>
-
-<section class="sec alt" id="returns"><div class="wrap">
-  <div class="head"><h2>Don't like it? Send it back.</h2><p>If the fragrance is not for you, you can return it. Your refund is issued after the product reaches us.</p></div>
-  <ol class="steps">
-    <li><b>Contact us</b><span>Message us on our social pages and tell us you want to return the product.</span></li>
-    <li><b>Send it back</b><span>Return the product to us.</span></li>
-    <li><b>Get your refund</b><span>Once we receive the product, your refund amount is returned to you.</span></li>
-  </ol>
-</div></section>
-
-<section class="sec" id="how"><div class="wrap">
-  <div class="head"><h2>How to order</h2></div>
-  <ol class="steps">
-    <li><b>Choose</b><span>Pick a fragrance from the collection.</span></li>
-    <li><b>Message us</b><span>Tap order, or contact us on our social pages.</span></li>
-    <li><b>Receive</b><span>We deliver to you. Outside Karachi, pay Rs. 500 courier charges in advance and the rest on delivery.</span></li>
-  </ol>
-</div></section>
-
-<section class="sec alt contact" id="contact"><div class="wrap">
-  <div class="head"><h2>Get in touch</h2><p>Message us on WhatsApp, Facebook or Instagram any time. We are happy to help.</p></div>
-  <p class="loc">Location: Karachi, Pakistan</p>
-  <div class="links soc labels" id="links"></div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <div class="soc" data-soc></div>
-  <p>© <span id="yr"></span> G Shop · Our Impression. Premium Fragrance. Karachi.</p>
-  <p>Our Impression fragrances are inspired by popular designer perfumes. We are not affiliated with the original brands, and all brand names belong to their owners.</p>
-</div></footer>
-<button class="wa-fab" data-msg="Hello Our Impression, I would like to know more." aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#128C4A"/><path fill="#fff" d="M16 6.2a9.8 9.8 0 0 0-8.4 14.8L6.2 25.8l4.9-1.3A9.8 9.8 0 1 0 16 6.2zm0 17.9c-1.5 0-3-.4-4.300-1.200l-.3-.2-2.900.8.8-2.800-.2-.3A8.100 8.100 0 1 1 16 24.100z"/><path fill="#fff" d="M20.700 17.800c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100-1.400-.7-2.300-1.200-3.200-2.800-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.2.300-.9.900-.9 2.100s.9 2.500 1 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.200.7 3 .6.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>
-  <span>Chat with us</span></button>
-<div class="pay" id="pay">
-  <button class="pay-tab" id="payTab" aria-expanded="false" aria-controls="payPanel">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h3v3h-3z M19 14v6 M14 19h2"/></svg>Mode of payment</button>
-  <div class="pay-panel" id="payPanel" hidden>
-    <div class="pay-head"><b>Mode of payment</b><button id="payClose" aria-label="Close">×</button></div>
-    <button class="qr" id="qrBtn" aria-label="Enlarge the payment QR code"><img src="assets/payment-qr.jpg" alt="JazzCash and Raast payment QR code for Ghulam Shop" width="150" height="212"></button>
-    <p class="tap">Tap the QR code to enlarge</p>
-    <ul>
-      <li><b>JazzCash / Raast QR</b>Scan the code with JazzCash or any Raast-enabled banking app. Account name: Ghulam Shop.</li>
-      <li><b>JazzCash till payment</b>Dial *786*10# and enter the Till ID shown on the QR code.</li>
-      <li><b>Cash on delivery</b>Outside the city: Rs. 500 courier charges in advance, the remaining amount on delivery.</li>
-    </ul>
-  </div>
-</div>
-<div class="lb" id="lb" hidden><img src="assets/payment-qr.jpg" alt="Payment QR code, Ghulam Shop"></div>
-<div id="toast" role="status"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-/* ---- Edit these ---- */
-const CONFIG = {
-  whatsapp: "923438259919",   // country code + number, digits only
-  links: { Facebook:"https://www.facebook.com/profile.php?id=61596073618499", Instagram:"https://www.instagram.com/gsh.oponline/", TikTok:"https://www.tiktok.com/@gshoponline", YouTube:"" }   // full page URLs; empty ones are hidden
-};
-const PRODUCTS = [   // price: number in rupees, or null to show "Message us for price"
-  {name:"Prada Luna Rosa", img:"assets/prada-luna-rosa.jpg", price:4300, size:"100 ml", note:"Pour Homme · Inspired fragrance"},
-  {name:"Creed Aventus",   img:"assets/creed-aventus.jpg",   price:4250, size:"100 ml", note:"Pour Homme · Eau de Parfum"},
-  {name:"Imperial Valley", img:"assets/imperial-valley.jpg", price:null, size:"",       note:"Pour Homme · Xclusive"},
-  {name:"Sauvage Elixir",  img:"assets/sauvage-elixir.jpg",  price:null, size:"",       note:"Pour Homme · Xclusive"},
-  {name:"Tere d'Hermes",   img:"assets/tere-d-hermes.jpg",   price:null, size:"",       note:"Pour Homme · Xclusive"}
-];
-const $ = s => document.querySelector(s);
-const rs = n => "Rs. " + n.toLocaleString("en-US") + "/-";
-function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),4000); }
-async function send(text){
-  if (CONFIG.whatsapp) { window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`,"_blank"); return; }
-  try { await navigator.clipboard.writeText(text); toast("Message copied. Please send it to us on our social pages."); }
-  catch { toast("Please contact us on our social pages to order."); }
-}
-$("#grid").innerHTML = PRODUCTS.map((p,i) => `
-  <article class="card"><img src="${p.img}" alt="${p.name} by Our Impression" loading="lazy" width="600" height="800">
-  <div class="body"><h3>${p.name}</h3><div class="meta">${p.note}${p.size?", "+p.size:""}</div>
-  <div class="price">${p.price ? rs(p.price) : "Message us for price"}</div>
-  <button class="btn sm" data-i="${i}">${p.price ? "Order now" : "Ask for price"}</button></div></article>`).join("");
-document.addEventListener("click", e => {
-  const b = e.target.closest("button"); if(!b) return;
-  if (b.dataset.msg) return send(b.dataset.msg);
-  if (b.dataset.i) {
-    const p = PRODUCTS[b.dataset.i], n = p.name + (p.size ? ` (${p.size})` : "");
-    send(p.price ? `Hello Our Impression, I would like to order:\n1 x ${n}\nPrice: ${rs(p.price)}` : `Hello Our Impression, what is the price of ${n}?`);
-  }
-});
-const ICONS = {
-  WhatsApp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.300 12.800L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M9.200 8.300c-.4.5-.5 1.300 0 2.200.6 1.200 1.700 2.300 2.900 2.800.9.400 1.600.2 2.100-.4l.4-.6-1.800-.9-.6.600c-.9-.3-1.700-1.100-2.100-2l.5-.6-.8-1.700z"/></svg>',
-  Facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-7h2.400l.4-3h-2.800V9.200c0-.9.3-1.400 1.500-1.400h1.400V5.100c-.3 0-1.100-.1-2.100-.1-2.200 0-3.600 1.300-3.600 3.700V11H8.300v3h2.400v7z"/></svg>',
-  Instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.200" cy="6.800" r="1.200"/></svg>',
-  TikTok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 3c.3 2.300 1.600 3.700 3.800 3.900v2.900c-1.400.1-2.700-.4-3.800-1.100v6.200c0 3.100-2.500 5.500-5.500 5.500S5.500 18 5.500 15s2.500-5.500 5.700-5.200v3c-1.500-.4-2.800.8-2.800 2.200 0 1.300 1 2.400 2.400 2.400 1.400 0 2.400-1.100 2.400-2.500V3z"/></svg>',
-  YouTube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.200c-.2-.9-.9-1.500-1.800-1.700C17.700 6.200 12 6.200 12 6.200s-5.700 0-7.200.3c-.9.200-1.600.8-1.800 1.700-.3 1.500-.3 3.800-.3 3.800s0 2.300.3 3.800c.2.900.9 1.500 1.800 1.700 1.500.3 7.200.3 7.200.3s5.700 0 7.200-.3c.9-.2 1.600-.8 1.800-1.700.3-1.500.3-3.800.3-3.800s0-2.300-.3-3.800zM10.200 14.800V9.200l4.800 2.800z"/></svg>'
-};
-const HOVER = {WhatsApp:"#25D366", Facebook:"#1877F2", Instagram:"#E4405F", TikTok:"#FE2C55", YouTube:"#FF0000"};
-function socialList(){
-  const list = [];
-  if (CONFIG.whatsapp) list.push(["WhatsApp", `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hello Our Impression, I have a question.")}`]);
-  for (const [k,v] of Object.entries(CONFIG.links)) if (v && ICONS[k]) list.push([k,v]);
-  return list;
-}
-function socHTML(labels){
-  return socialList().map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}" style="--c:${HOVER[n]}">${ICONS[n]}${labels ? "<span>"+n+"</span>" : ""}</a>`).join("");
-}
-document.querySelectorAll("[data-soc]").forEach(el => { el.innerHTML = socHTML(false); });
-if (!socialList().length) document.querySelector(".follow")?.remove();
-$("#links").innerHTML = socHTML(true) || "<p style='color:var(--muted)'>Find us on our social pages and send us a message.</p>";
-$("#yr").textContent = new Date().getFullYear();
-
-const payPanel = $("#payPanel"), payTab = $("#payTab"), lb = $("#lb");
-function payToggle(open){ payPanel.hidden = !open; payTab.setAttribute("aria-expanded", open); }
-payTab.onclick = () => payToggle(payPanel.hidden);
-$("#payClose").onclick = () => payToggle(false);
-$("#qrBtn").onclick = () => { lb.querySelector("img").src = "assets/payment-qr.jpg"; lb.hidden = false; };
-$("#grid").addEventListener("click", e => { const im = e.target.closest("img"); if (im) { lb.querySelector("img").src = im.currentSrc || im.src; lb.hidden = false; } });
-lb.onclick = () => { lb.hidden = true; };
-document.addEventListener("keydown", e => { if (e.key === "Escape") { lb.hidden = true; payToggle(false); } });
-if (!CONFIG.whatsapp) document.querySelector(".wa-fab").style.display = "none";
-
-/* ---- 3D bottle ---- */
-function initBottle(){
-  const canvas = $("#gl"), box = $("#stage");
-  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(32, 1, .1, 100);
-  cam.position.set(0,.4,11.5);
-  scene.add(new THREE.AmbientLight(0xffffff,.5));
-  const key = new THREE.DirectionalLight(0xffffff,1.3); key.position.set(3,5,5); scene.add(key);
-  const gold = new THREE.PointLight(0xC9A24B,2,30); gold.position.set(-5,2,3); scene.add(gold);
-  const rim = new THREE.PointLight(0xEAD48F,1.6,30); rim.position.set(4,1,-5); scene.add(rim);
-
-  const bottle = new THREE.Group();
-  const glass = new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,metalness:0,clearcoat:1,transparent:true,opacity:.2,side:THREE.DoubleSide});
-  const prof = [[0,0],[.85,0],[.97,.1],[1,.26],[1,2.3],[.97,2.62],[.86,2.86],[.68,3.02],[.6,3.12]].map(p => new THREE.Vector2(p[0],p[1]));
-  bottle.add(new THREE.Mesh(new THREE.LatheGeometry(prof,64), glass));
-  const liquid = new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,2,48),
-    new THREE.MeshStandardMaterial({color:0xE9DDB0,transparent:true,opacity:.5,roughness:.2,emissive:0x3a3112}));
-  liquid.position.y = 1.2; bottle.add(liquid);
-  const tube = new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2.9,12), glass);
-  tube.position.set(.18,1.7,0); bottle.add(tube);
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,1.3,64), new THREE.MeshStandardMaterial({color:0x0c0c0c,roughness:.55,metalness:.15}));
-  cap.position.y = 3.8; bottle.add(cap);
-  const ring = new THREE.Mesh(new THREE.CylinderGeometry(.94,.94,.07,64), new THREE.MeshStandardMaterial({color:0xC9A24B,roughness:.25,metalness:.9}));
-  ring.position.y = 3.14; bottle.add(ring);
-
-  const c = document.createElement("canvas"); c.width = 512; c.height = 420;
-  const g = c.getContext("2d");
-  g.fillStyle = "#17201B"; g.fillRect(0,0,512,420); g.textAlign = "center";
-  g.fillStyle = "#C9A24B"; g.font = "700 22px Georgia,serif"; g.fillText("AIK",256,52);
-  g.font = "600 31px Georgia,serif"; g.fillText("OUR IMPRESSION",256,98);
-  g.fillStyle = "#F4F1EA"; g.fillRect(56,128,400,116);
-  g.fillStyle = "#17201B"; g.font = "600 40px Georgia,serif"; g.fillText("PRADA LUNA",256,182); g.fillText("ROSA",256,229);
-  g.fillStyle = "#F4ECDC"; g.font = "500 24px Georgia,serif"; g.fillText("POUR HOMME",256,292);
-  g.fillStyle = "#C9A24B"; g.font = "700 30px Georgia,serif"; g.fillText("XCLUSIVE",256,380);
-  const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
-  const label = new THREE.Mesh(new THREE.CylinderGeometry(1.015,1.015,1.5,64,1,true,-.9,1.8), new THREE.MeshStandardMaterial({map:tex,roughness:.7,side:THREE.DoubleSide}));
-  label.position.y = 1.3; bottle.add(label);
-  bottle.position.y = -2.1; scene.add(bottle);
-
-  const N = 140, pos = new Float32Array(N*3);
-  for (let i=0;i<N*3;i+=3){ pos[i]=(Math.random()-.5)*10; pos[i+1]=(Math.random()-.5)*8; pos[i+2]=(Math.random()-.5)*6-1; }
-  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos,3));
-  const dust = new THREE.Points(pg, new THREE.PointsMaterial({color:0xEAD48F,size:.05,transparent:true,opacity:.7}));
-  scene.add(dust);
-
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let drag = false, lastX = 0, tiltX = 0;
-  canvas.addEventListener("pointerdown", e => { drag = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener("pointermove", e => {
-    if (drag){ bottle.rotation.y += (e.clientX-lastX)*.012; lastX = e.clientX; }
-    const r = canvas.getBoundingClientRect(); tiltX = ((e.clientY-r.top)/r.height-.5)*.25;
-  });
-  const up = () => { drag = false; };
-  canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
-  function resize(){ const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); }
-  new ResizeObserver(resize).observe(box); resize();
-  let t = 0;
-  (function loop(){
-    requestAnimationFrame(loop); t += .016;
-    if (!drag && !still) bottle.rotation.y += .006;
-    bottle.rotation.x += (tiltX - bottle.rotation.x)*.06;
-    if (!still) { bottle.position.y = -2.1 + Math.sin(t)*.08; dust.rotation.y += .0007; }
-    renderer.render(scene,cam);
-  })();
-}
-try { if (!window.THREE) throw 0; initBottle(); }
-catch { $("#gl").style.display = "none"; $("#fallback").style.display = "block"; document.querySelector(".hint").style.display = "none"; }
-</script>
-</body>
-</html>
+.follow{display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--muted);font-size:.9rem}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{width:42px;height:42px;border:1px solid var(--line);background:#121814;border-radius:50%;display:grid;place-items:center;color:var(--ivory);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.soc a:hover,.soc a:focus-visible{transform:translateY
