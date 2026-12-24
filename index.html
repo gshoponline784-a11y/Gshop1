@@ -137,32 +137,20 @@
     }
     .card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
 
-    /* Product Image Slot */
-    .product-media {
+    .product-snap {
       width: 100%;
       aspect-ratio: 4 / 3;
       border-radius: 8px;
       overflow: hidden;
-      background: #171510;
-      border: 1px solid rgba(212, 175, 55, 0.16);
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.16), #101010 72%);
+      border: 1px solid rgba(212, 175, 55, 0.18);
       margin-bottom: 14px;
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .product-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .product-media.missing img { display: none; }
-    .product-media::after {
-      content: attr(data-slot);
-      font-size: 0.72rem;
-      color: var(--gold-light);
-      opacity: 0.7;
       padding: 12px;
-      text-align: center;
-      display: none;
     }
-    .product-media.missing::after { display: block; }
+    .product-snap svg { width: 100%; height: 100%; max-width: 150px; }
 
     .card-badge { display: inline-block; font-size: 0.7rem; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
     .card h3 { font-family: 'Cinzel', serif; font-size: 1.2rem; margin-bottom: 6px; }
@@ -182,8 +170,23 @@
     .step p { font-size: 0.88rem; color: var(--muted); }
 
     footer { border-top: 1px solid rgba(255,255,255,0.08); text-align: center; padding: 40px 24px 90px; color: var(--muted); font-size: 0.85rem; }
-    footer .socials { display: flex; justify-content: center; gap: 18px; margin: 16px 0; }
-    footer a { color: var(--gold-light); text-decoration: none; }
+    .socials { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 16px 0; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #151515;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .social-btn:hover { transform: translateY(-2px); border-color: var(--gold-dim); }
+    .social-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
 
     .float-wa {
       position: fixed; right: 20px; bottom: 20px; z-index: 90;
@@ -212,7 +215,7 @@
 </head>
 <body>
 
-  <div class="topbar">G Shop presents Our Impression · Delivery all over Pakistan · Based in Karachi</div>
+  <div class="topbar">G Shop presents Our Impression · Delivery all over Pakistan</div>
 
   <header>
     <nav class="nav">
@@ -236,7 +239,7 @@
       <div>
         <h1>Sophistication in every spray.</h1>
         <div class="subtitle">Premium fragrance, delivered to your door</div>
-        <p>Long lasting fragrances for men by G Shop, made in Karachi. Pick your scent, message us, and we will take care of the rest.</p>
+        <p>Long lasting fragrances for men by G Shop. Pick your scent, message us, and we will take care of the rest.</p>
         <div class="hero-actions">
           <a href="#collection" class="btn btn-gold">View collection</a>
           <a href="#" class="btn btn-outline wa-link" data-msg="Assalam-o-Alaikum, I want to inquire about G Shop · Our Impression perfumes.">Chat on WhatsApp</a>
@@ -265,20 +268,27 @@
         <div class="strip-item"><strong>All-Pakistan delivery</strong><span>Order from any city</span></div>
         <div class="strip-item"><strong>Up to 30% oil</strong><span>Long lasting fragrance</span></div>
         <div class="strip-item"><strong>Easy returns</strong><span>Refund on return</span></div>
-        <div class="strip-item"><strong>Karachi based</strong><span>+92 343 8259919</span></div>
+        <div class="strip-item"><strong>Direct WhatsApp</strong><span>+92 343 8259919</span></div>
       </div>
     </div>
 
     <section id="collection">
       <div class="section-head">
         <h2>The collection</h2>
-        <p>Pour Homme fragrances in our Xclusive range. Drop your bottle photos into an <code>images/</code> folder to fill each slot.</p>
+        <p>Pour Homme fragrances in our Xclusive range. Tap order and your WhatsApp message is ready to send.</p>
       </div>
       <div class="grid">
         <div class="card">
           <div>
-            <div class="product-media missing" data-slot="Add images/prada-luna-rosa.jpg">
-              <img src="images/prada-luna-rosa.jpg" alt="G Shop Our Impression Prada Luna Rosa 100ml" />
+            <div class="product-snap">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Prada Luna Rosa bottle snap">
+                <rect x="46" y="8" width="28" height="20" rx="3" fill="#23252a" stroke="#d4af37" stroke-width="1.5"/>
+                <rect x="52" y="28" width="16" height="8" fill="#d4af37"/>
+                <rect x="26" y="36" width="68" height="94" rx="10" fill="#18202c" stroke="#6aa6d8" stroke-width="1.5"/>
+                <rect x="34" y="62" width="52" height="40" rx="3" fill="#f5f2ea"/>
+                <text x="60" y="79" text-anchor="middle" font-size="8" font-family="Cinzel, serif" fill="#111">LUNA ROSA</text>
+                <text x="60" y="92" text-anchor="middle" font-size="6.5" font-family="Inter, sans-serif" fill="#555">100 ML · 30%</text>
+              </svg>
             </div>
             <span class="card-badge">Pour Homme · Inspired</span>
             <h3>Prada Luna Rosa</h3>
@@ -292,8 +302,15 @@
 
         <div class="card">
           <div>
-            <div class="product-media missing" data-slot="Add images/creed-aventus.jpg">
-              <img src="images/creed-aventus.jpg" alt="G Shop Our Impression Creed Aventus 100ml" />
+            <div class="product-snap">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Creed Aventus bottle snap">
+                <rect x="46" y="8" width="28" height="20" rx="3" fill="#1b1b1b" stroke="#d4af37" stroke-width="1.5"/>
+                <rect x="52" y="28" width="16" height="8" fill="#e5c158"/>
+                <rect x="26" y="36" width="68" height="94" rx="10" fill="#171717" stroke="#d4af37" stroke-width="1.5"/>
+                <rect x="34" y="62" width="52" height="40" rx="3" fill="#f5f2ea"/>
+                <text x="60" y="79" text-anchor="middle" font-size="8" font-family="Cinzel, serif" fill="#111">AVENTUS</text>
+                <text x="60" y="92" text-anchor="middle" font-size="6.5" font-family="Inter, sans-serif" fill="#555">EDP · 100 ML</text>
+              </svg>
             </div>
             <span class="card-badge">Pour Homme · Eau de Parfum</span>
             <h3>Creed Aventus</h3>
@@ -307,8 +324,15 @@
 
         <div class="card">
           <div>
-            <div class="product-media missing" data-slot="Add images/imperial-valley.jpg">
-              <img src="images/imperial-valley.jpg" alt="G Shop Our Impression Imperial Valley" />
+            <div class="product-snap">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Imperial Valley bottle snap">
+                <rect x="46" y="8" width="28" height="20" rx="3" fill="#2c2414" stroke="#f0d36e" stroke-width="1.5"/>
+                <rect x="52" y="28" width="16" height="8" fill="#d4af37"/>
+                <rect x="26" y="36" width="68" height="94" rx="10" fill="#231c10" stroke="#f0d36e" stroke-width="1.5"/>
+                <rect x="34" y="62" width="52" height="40" rx="3" fill="#f5f2ea"/>
+                <text x="60" y="79" text-anchor="middle" font-size="7.5" font-family="Cinzel, serif" fill="#111">IMPERIAL</text>
+                <text x="60" y="92" text-anchor="middle" font-size="6.5" font-family="Inter, sans-serif" fill="#555">XCLUSIVE</text>
+              </svg>
             </div>
             <span class="card-badge">Pour Homme · Xclusive</span>
             <h3>Imperial Valley</h3>
@@ -322,8 +346,15 @@
 
         <div class="card">
           <div>
-            <div class="product-media missing" data-slot="Add images/sauvage-elixir.jpg">
-              <img src="images/sauvage-elixir.jpg" alt="G Shop Our Impression Sauvage Elixir" />
+            <div class="product-snap">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Sauvage Elixir bottle snap">
+                <rect x="46" y="8" width="28" height="20" rx="3" fill="#121426" stroke="#7888d4" stroke-width="1.5"/>
+                <rect x="52" y="28" width="16" height="8" fill="#d4af37"/>
+                <rect x="26" y="36" width="68" height="94" rx="10" fill="#0e1020" stroke="#5e72c9" stroke-width="1.5"/>
+                <rect x="34" y="62" width="52" height="40" rx="3" fill="#f5f2ea"/>
+                <text x="60" y="79" text-anchor="middle" font-size="7.5" font-family="Cinzel, serif" fill="#111">ELIXIR</text>
+                <text x="60" y="92" text-anchor="middle" font-size="6.5" font-family="Inter, sans-serif" fill="#555">XCLUSIVE</text>
+              </svg>
             </div>
             <span class="card-badge">Pour Homme · Xclusive</span>
             <h3>Sauvage Elixir</h3>
@@ -337,8 +368,15 @@
 
         <div class="card">
           <div>
-            <div class="product-media missing" data-slot="Add images/terre-dhermes.jpg">
-              <img src="images/terre-dhermes.jpg" alt="G Shop Our Impression Terre d'Hermes" />
+            <div class="product-snap">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Terre d'Hermes bottle snap">
+                <rect x="46" y="8" width="28" height="20" rx="3" fill="#2a1d14" stroke="#d4af37" stroke-width="1.5"/>
+                <rect x="52" y="28" width="16" height="8" fill="#c98a3c"/>
+                <rect x="26" y="36" width="68" height="94" rx="10" fill="#2a190d" stroke="#c98a3c" stroke-width="1.5"/>
+                <rect x="34" y="62" width="52" height="40" rx="3" fill="#f5f2ea"/>
+                <text x="60" y="79" text-anchor="middle" font-size="7.2" font-family="Cinzel, serif" fill="#111">TERRE</text>
+                <text x="60" y="92" text-anchor="middle" font-size="6.5" font-family="Inter, sans-serif" fill="#555">XCLUSIVE</text>
+              </svg>
             </div>
             <span class="card-badge">Pour Homme · Xclusive</span>
             <h3>Terre d'Hermes</h3>
@@ -372,8 +410,8 @@
       </div>
       <div class="steps">
         <div class="step"><h3>All over Pakistan</h3><p>Order online from any city and we deliver to your doorstep anywhere in Pakistan.</p></div>
-        <div class="step"><h3>Within Karachi</h3><p>Fast, reliable doorstep delivery via trusted on-demand rider services. Message us your area to confirm.</p></div>
-        <div class="step"><h3>Outside the city</h3><p>Sent via leading nationwide courier services. Rs. 500 courier charges paid in advance, rest on Cash on Delivery.</p></div>
+        <div class="step"><h3>Local riders</h3><p>Fast, reliable doorstep delivery via trusted on-demand rider services. Message us your area to confirm.</p></div>
+        <div class="step"><h3>Nationwide courier</h3><p>Sent via leading courier services. Rs. 500 courier charges paid in advance, rest on Cash on Delivery.</p></div>
       </div>
     </section>
 
@@ -384,25 +422,53 @@
       </div>
       <div class="steps">
         <div class="step"><div class="step-num">01</div><h3>Contact us</h3><p>Message us on our social pages and tell us you want to return the product.</p></div>
-        <div class="step"><div class="step-num">02</div><h3>Send it back</h3><p>Return the product safely to our Karachi address.</p></div>
+        <div class="step"><div class="step-num">02</div><h3>Send it back</h3><p>Return the product safely to our return address.</p></div>
         <div class="step"><div class="step-num">03</div><h3>Get your refund</h3><p>Once we receive the product, your refund amount is returned to you.</p></div>
       </div>
     </section>
 
     <section id="contact" style="text-align: center;">
       <h2 style="font-family: 'Cinzel', serif; font-size: 2rem; margin-bottom: 10px;">Get in touch</h2>
-      <p style="color: var(--muted); margin-bottom: 24px;">Message G Shop on WhatsApp (+92 343 8259919), Facebook, or Instagram any time. Location: Karachi, Pakistan.</p>
+      <p style="color: var(--muted); margin-bottom: 24px;">Message G Shop on WhatsApp (+92 343 8259919), Facebook, Instagram, or TikTok any time.</p>
       <a href="#" class="btn btn-gold wa-link" data-msg="Assalam-o-Alaikum G Shop, I want to place an order.">Order on WhatsApp</a>
     </section>
   </main>
 
   <footer>
     <div class="socials">
-      <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/gsh.oponline" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+          <path d="M15.1 13.4l.45-2.93h-2.81V8.57c0-.8.39-1.58 1.65-1.58h1.28V4.5s-1.16-.2-2.27-.2c-2.32 0-3.83 1.4-3.83 3.95v2.22H7.03v2.93h2.57v7.08h3.14v-7.08h2.36z" fill="#fff"/>
+        </svg>
+        Facebook
+      </a>
+      <a href="https://www.instagram.com/gsh.oponline" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F58529"/>
+              <stop offset="50%" stop-color="#DD2A7B"/>
+              <stop offset="100%" stop-color="#8134AF"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGrad)"/>
+          <circle cx="12" cy="12" r="4.2" stroke="#fff" stroke-width="2"/>
+          <circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/>
+        </svg>
+        Instagram
+      </a>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="#010101"/>
+          <path d="M15.7 5.5c.6.7 1.4 1.2 2.3 1.3v2.4c-.9 0-1.7-.3-2.4-.8v5.5a4.6 4.6 0 1 1-4.6-4.6c.3 0 .6 0 .8.1v2.5a2.1 2.1 0 1 0 1.4 2V5.5h2.5z" fill="#FF0050"/>
+          <path d="M14.9 5.5c.6.7 1.4 1.2 2.3 1.3v1.6c-.9 0-1.7-.3-2.4-.8v6.3a4.6 4.6 0 0 1-3.8 4.5 4.6 4.6 0 0 1-1.6-.3 4.6 4.6 0 0 0 4.6-4.2V8.9c.7.5 1.5.8 2.4.8V7.3c-.9-.1-1.7-.6-2.3-1.3h.8z" fill="#00F2EA"/>
+          <path d="M15.2 6.3c.5.6 1.2 1 2 1.1v1.4c-.8-.1-1.5-.4-2.1-.9v6.2a3.8 3.8 0 1 1-3.8-3.8c.2 0 .4 0 .6.1v1.5a2.3 2.3 0 1 0 1.7 2.2V6.3h1.5z" fill="#fff"/>
+        </svg>
+        TikTok
+      </a>
     </div>
-    <p>© 2026 G Shop · Our Impression. Premium Fragrance. Karachi.</p>
+    <p>© 2026 G Shop · Our Impression. Premium Fragrance.</p>
   </footer>
 
   <button class="float-pay" id="payBtn">Mode of payment</button>
@@ -411,7 +477,7 @@
   <div class="modal" id="payModal">
     <div class="modal-box">
       <h3>Mode of Payment</h3>
-      <p>• <strong>Karachi:</strong> Cash on Delivery / Easypaisa / Bank Transfer<br>• <strong>Outside Karachi:</strong> Rs. 500 advance courier charges + remaining Cash on Delivery</p>
+      <p>• <strong>Local orders:</strong> Cash on Delivery / Easypaisa / Bank Transfer<br>• <strong>Outside city:</strong> Rs. 500 advance courier charges + remaining Cash on Delivery</p>
       <button class="btn btn-gold btn-sm" id="closePay">Close</button>
     </div>
   </div>
@@ -425,14 +491,6 @@
         const msg = encodeURIComponent(link.dataset.msg || "Assalam-o-Alaikum G Shop!");
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
       });
-    });
-
-    // Reveal image slot once loaded; keep placeholder label if missing
-    document.querySelectorAll('.product-media img').forEach(img => {
-      const box = img.parentElement;
-      if (img.complete && img.naturalWidth > 0) box.classList.remove('missing');
-      img.addEventListener('load', () => box.classList.remove('missing'));
-      img.addEventListener('error', () => box.classList.add('missing'));
     });
 
     const stage = document.getElementById('bottleStage');
