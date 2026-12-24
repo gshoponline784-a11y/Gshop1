@@ -148,6 +148,45 @@ img{max-width:100%}
 .card .btn.sm{padding:6px 8px;font-size:.78rem}
 .card img{cursor:zoom-in}
 
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--ivory);text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.soc a:hover,.soc a:focus-visible{background:var(--c);border-color:var(--c);color:#fff}
+.soc svg{width:20px;height:20px;fill:currentColor}
+.soc.labels{justify-content:center}
+.soc.labels a{width:auto;height:auto;padding:10px 20px 10px 15px;border-radius:999px;grid-auto-flow:column;gap:10px;font-weight:700;font-size:.95rem}
+.follow{display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--muted);font-size:.9rem}
+footer .soc{justify-content:center;margin-bottom:16px}
+body{overflow-x:clip}
+@media(max-width:600px){
+body{font-size:16px}
+.wrap{padding:0 16px}
+.bar{font-size:.78rem;padding:6px 10px;line-height:1.4}
+header .wrap{height:60px}
+.brand{font-size:1rem;letter-spacing:.1em}
+.brand small{font-size:.54rem}
+.btn.sm{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+nav .btn.sm{padding:0 14px;font-size:.85rem}
+.hero .wrap{min-height:0;padding-top:22px;padding-bottom:8px;gap:6px}
+h1{font-size:2rem}
+.sub{font-size:1.05rem;margin:12px 0 6px}
+.lede{margin-bottom:20px}
+.ctas{gap:10px}
+.ctas .btn{flex:1;text-align:center;padding:13px 10px}
+#stage{height:330px}
+.follow{margin-top:18px;justify-content:space-between}
+.trust .wrap{gap:14px;padding-block:18px}
+.trust b{font-size:.95rem}
+.trust span{font-size:.8rem}
+section.sec{padding:46px 0}
+section.welcome{padding:36px 0 4px}
+.head{margin-bottom:24px}
+.wtext{margin-top:26px}
+.col{padding:20px}
+.soc a{width:44px;height:44px}
+.soc.labels{gap:10px}
+.soc.labels a{width:calc(50% - 5px);justify-content:center;padding:12px 10px;font-size:.9rem}
+.pay-tab{padding:12px 14px;font-size:.9rem}
+}
 </style>
 </head>
 <body>
@@ -167,6 +206,7 @@ img{max-width:100%}
     <p class="sub">Premium fragrance, delivered to your door</p>
     <p class="lede">Long lasting fragrances for men, made in Karachi. Pick your scent, message us, and we will take care of the rest.</p>
     <div class="ctas"><a class="btn" href="#collection">View collection</a><button class="btn ghost" data-msg="Hello Our Impression, I would like to know more about your fragrances.">Chat on WhatsApp</button></div>
+    <div class="follow"><span>Follow us</span><div class="soc" data-soc></div></div>
   </div>
   <div id="stage">
     <canvas id="gl" aria-label="3D perfume bottle, drag to rotate"></canvas>
@@ -239,11 +279,12 @@ img{max-width:100%}
 <section class="sec alt contact" id="contact"><div class="wrap">
   <div class="head"><h2>Get in touch</h2><p>Message us on WhatsApp, Facebook or Instagram any time. We are happy to help.</p></div>
   <p class="loc">Location: Karachi, Pakistan</p>
-  <div class="links" id="links"></div>
+  <div class="links soc labels" id="links"></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
+  <div class="soc" data-soc></div>
   <p>© <span id="yr"></span> G Shop · Our Impression. Premium Fragrance. Karachi.</p>
   <p>Our Impression fragrances are inspired by popular designer perfumes. We are not affiliated with the original brands, and all brand names belong to their owners.</p>
 </div></footer>
@@ -272,7 +313,7 @@ img{max-width:100%}
 /* ---- Edit these ---- */
 const CONFIG = {
   whatsapp: "923438259919",   // country code + number, digits only
-  links: { Facebook:"https://www.facebook.com/profile.php?id=61596073618499", Instagram:"https://www.instagram.com/gsh.oponline/", TikTok:"", YouTube:"" }   // full page URLs; empty ones are hidden
+  links: { Facebook:"https://www.facebook.com/profile.php?id=61596073618499", Instagram:"https://www.instagram.com/gsh.oponline/", TikTok:"https://www.tiktok.com/@gshoponline", YouTube:"" }   // full page URLs; empty ones are hidden
 };
 const PRODUCTS = [   // price: number in rupees, or null to show "Message us for price"
   {name:"Prada Luna Rosa", img:"assets/prada-luna-rosa.jpg", price:4300, size:"100 ml", note:"Pour Homme · Inspired fragrance"},
@@ -302,9 +343,26 @@ document.addEventListener("click", e => {
     send(p.price ? `Hello Our Impression, I would like to order:\n1 x ${n}\nPrice: ${rs(p.price)}` : `Hello Our Impression, what is the price of ${n}?`);
   }
 });
-let lk = Object.entries(CONFIG.links).filter(([,v]) => v).map(([k,v]) => `<a class="btn ghost" href="${v}" target="_blank" rel="noopener">${k}</a>`).join("");
-if (CONFIG.whatsapp) lk = `<button class="btn" data-msg="Hello Our Impression, I have a question.">Chat on WhatsApp</button>` + lk;
-$("#links").innerHTML = lk || "<p style='color:var(--muted)'>Find us on our social pages and send us a message.</p>";
+const ICONS = {
+  WhatsApp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.300 12.800L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M9.200 8.300c-.4.5-.5 1.300 0 2.200.6 1.200 1.700 2.300 2.900 2.800.9.400 1.600.2 2.100-.4l.4-.6-1.800-.9-.6.600c-.9-.3-1.700-1.100-2.100-2l.5-.6-.8-1.700z"/></svg>',
+  Facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-7h2.400l.4-3h-2.800V9.200c0-.9.3-1.400 1.500-1.400h1.400V5.100c-.3 0-1.100-.1-2.100-.1-2.200 0-3.600 1.300-3.600 3.700V11H8.300v3h2.400v7z"/></svg>',
+  Instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.200" cy="6.800" r="1.200"/></svg>',
+  TikTok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 3c.3 2.300 1.600 3.700 3.800 3.900v2.900c-1.400.1-2.700-.4-3.800-1.100v6.200c0 3.100-2.500 5.500-5.500 5.500S5.500 18 5.500 15s2.500-5.500 5.700-5.200v3c-1.500-.4-2.800.8-2.800 2.200 0 1.300 1 2.400 2.400 2.400 1.400 0 2.400-1.100 2.400-2.500V3z"/></svg>',
+  YouTube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.200c-.2-.9-.9-1.500-1.800-1.700C17.700 6.200 12 6.200 12 6.200s-5.700 0-7.200.3c-.9.200-1.600.8-1.800 1.700-.3 1.500-.3 3.800-.3 3.800s0 2.300.3 3.800c.2.900.9 1.500 1.800 1.700 1.500.3 7.200.3 7.200.3s5.700 0 7.200-.3c.9-.2 1.600-.8 1.800-1.700.3-1.500.3-3.800.3-3.800s0-2.300-.3-3.800zM10.200 14.800V9.200l4.800 2.800z"/></svg>'
+};
+const HOVER = {WhatsApp:"#25D366", Facebook:"#1877F2", Instagram:"#E4405F", TikTok:"#FE2C55", YouTube:"#FF0000"};
+function socialList(){
+  const list = [];
+  if (CONFIG.whatsapp) list.push(["WhatsApp", `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hello Our Impression, I have a question.")}`]);
+  for (const [k,v] of Object.entries(CONFIG.links)) if (v && ICONS[k]) list.push([k,v]);
+  return list;
+}
+function socHTML(labels){
+  return socialList().map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}" style="--c:${HOVER[n]}">${ICONS[n]}${labels ? "<span>"+n+"</span>" : ""}</a>`).join("");
+}
+document.querySelectorAll("[data-soc]").forEach(el => { el.innerHTML = socHTML(false); });
+if (!socialList().length) document.querySelector(".follow")?.remove();
+$("#links").innerHTML = socHTML(true) || "<p style='color:var(--muted)'>Find us on our social pages and send us a message.</p>";
 $("#yr").textContent = new Date().getFullYear();
 
 const payPanel = $("#payPanel"), payTab = $("#payTab"), lb = $("#lb");
