@@ -29,7 +29,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--ink);color:var(--ivory);font:400 17px/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%}
 h1,h2,h3,.brand{font-family:Cinzel,Georgia,serif;font-weight:500;margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .bar{background:#17201B;color:var(--gold2);text-align:center;font-size:.9rem;padding:7px 12px;border-bottom:1px solid var(--line)}
@@ -45,4 +46,6 @@ nav a:hover{opacity:1;color:var(--gold2)}
 .btn.sm{padding:9px 18px;font-size:.93rem}
 .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
 .hero{background:radial-gradient(ellipse 60% 55% at 72% 50%,rgba(201,162,75,.2),transparent 70%)}
-.hero .wrap{display:grid;grid-template-columns
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center;min-height:calc(88vh - 100px);padding-top:30px;padding-bottom:30px}
+h1{font-size:clamp(2.3rem,4.8vw,4rem);line-height:1.12;background:linear-gradient(180deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-style:italic;color:var(--gold2);font-size
